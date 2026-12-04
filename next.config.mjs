@@ -76,14 +76,16 @@ const nextConfig = {
   // Cached content stays until a publish expires it (SanityLive), not for the default 15 minutes.
   cacheLife: { default: sanity },
   // Photos go through the site's image optimizer (components/Img.jsx), which fetches them from this project's
-  // images on Sanity's CDN only. AVIF first, as browsers take it; WebP otherwise; quality 75. Sources never
+  // images on Sanity's CDN only, and sends them as WebP at quality 90. Not AVIF: as it is encoded here (16–28KB for
+  // a 640px photo), ceilings, glass and signage came out visibly soft. Not 75 either: WebP at 75 smeared the same
+  // detail. 90 is the only quality allowed, so every photo gets it without a `quality` prop. Sources never
   // change (each upload has its own address), so optimized files are kept a year. Widths include 1440 and 1680,
   // so a full-width photo on a common laptop screen (1280–1680px) fetches a file near its size, not the 1920 one.
   images: {
     remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io", pathname: `/images/${PROJECT_ID}/**` }],
     deviceSizes: [640, 750, 828, 1080, 1200, 1440, 1680, 1920, 2048, 3840],
-    formats: ["image/avif", "image/webp"],
-    qualities: [75],
+    formats: ["image/webp"],
+    qualities: [90],
     minimumCacheTTL: 31536000,
   },
   poweredByHeader: false,
