@@ -2,6 +2,7 @@ import { Fragment } from "react";
 import Image from "next/image";
 import Img from "@/components/Img";
 import { hasImage } from "@/lib/sanity/image";
+import { HOME_HERO_POSTER } from "@/lib/site";
 import HeroClient from "./HeroClient";
 
 // Used when the hero is set to show a video but none is uploaded.
@@ -12,7 +13,8 @@ const FALLBACK_LOOP = [
 	{ src: "/video/home/geeky-wolf-hero-loop-720.mp4", media: "(max-width: 767px)" },
 	{ src: "/video/home/geeky-wolf-hero-loop-1080.mp4" },
 ];
-const FALLBACK_POSTER = "/video/home/geeky-wolf-hero-poster.webp";
+// The home share card (app/og/home) uses the same poster, so it lives in lib/site.js.
+const FALLBACK_POSTER = HOME_HERO_POSTER;
 
 /**
  * A page's first screen (Home's): the headline (each line break typed in it kept) over a photo or a looping video.

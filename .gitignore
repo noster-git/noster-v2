@@ -45,3 +45,6 @@ PROGRESS.md
 
 # ShipStudio metadata
 .shipstudio/
+
+# Grem metadata
+.grem-local/

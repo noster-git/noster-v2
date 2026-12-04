@@ -88,12 +88,22 @@ const nextConfig = {
   },
   poweredByHeader: false,
   partialPrefetching: true,
+  // The share cards (lib/share-card.jsx) read the logo and the home showreel's poster from disk.
+  outputFileTracingIncludes: {
+    "/og/**": ["./public/noster-logo.svg", "./public/video/home/geeky-wolf-hero-poster.webp"],
+  },
   experimental: {
     // A 404 for addresses no route matches, since the site and the studio have separate root layouts.
     globalNotFound: true,
     // The stylesheet (Tailwind, about 10KB compressed) goes inline in the HTML instead of a separate,
     // render-blocking request: the first paint no longer waits on a second round trip.
     inlineCss: true,
+  },
+  async redirects() {
+    return [
+      // Mozanta was taken off the site (December 2026): its old page leads home instead of a 404.
+      { source: "/works/mozanta", destination: "/", permanent: true },
+    ];
   },
   async headers() {
     return [

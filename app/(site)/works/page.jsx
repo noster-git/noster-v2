@@ -6,9 +6,10 @@ import Reveal from "@/components/Reveal";
 import SectionLabel from "@/components/SectionLabel";
 import JsonLd from "@/components/JsonLd";
 import { worksList } from "@/lib/schema";
-import { pageMetadata } from "@/lib/site";
+import { pageMetadata, worksCardPath } from "@/lib/site";
 import { getProjects, toWorks } from "@/lib/projects";
 import { getSettings } from "@/lib/settings";
+import { hasImage } from "@/lib/sanity/image";
 import { editor, scope } from "@/lib/sanity/edit";
 
 /**
@@ -39,6 +40,17 @@ export default async function Page() {
 
 export async function generateMetadata() {
 	const options = await fetchOptions();
-	const [page, settings] = await Promise.all([fetchOrNull({ query: WORKS, ...options }).catch(() => null), getSettings(options)]);
-	return pageMetadata({ path: "/works", seo: page?.seo, settings, title: "Office Interior Projects in Trivandrum & Kochi | Noster" });
+	const [page, settings, projects] = await Promise.all([fetchOrNull({ query: WORKS, ...options }).catch(() => null), getSettings(options), getProjects(options)]);
+	const title = stegaClean(page?.title) || "Our Works";
+	const first = projects.find((project) => hasImage(project?.image))?.image;
+	return pageMetadata({
+		path: "/works",
+		seo: page?.seo,
+		settings,
+		title: "Office Interior Projects in Trivandrum & Kochi | Noster",
+		alt: "Office interiors by Noster Associates",
+		// The share image: a card made from the first project's photo with the heading on it (app/og/works),
+		// unless a sharing image is set on the Works page in the studio. Rule: README, "Launch checklist".
+		card: worksCardPath(title, first),
+	});
 }
