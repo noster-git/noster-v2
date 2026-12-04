@@ -95,6 +95,12 @@ const nextConfig = {
     // render-blocking request: the first paint no longer waits on a second round trip.
     inlineCss: true,
   },
+  async redirects() {
+    return [
+      // Mozanta was taken off the site (December 2026): its old page leads home instead of a 404.
+      { source: "/works/mozanta", destination: "/", permanent: true },
+    ];
+  },
   async headers() {
     return [
       // Every page except the studio, which has its own headers below.
