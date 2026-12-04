@@ -88,6 +88,10 @@ const nextConfig = {
   },
   poweredByHeader: false,
   partialPrefetching: true,
+  // The share cards (lib/share-card.jsx) read the logo and the home showreel's poster from disk.
+  outputFileTracingIncludes: {
+    "/og/**": ["./public/noster-logo.svg", "./public/video/home/geeky-wolf-hero-poster.webp"],
+  },
   experimental: {
     // A 404 for addresses no route matches, since the site and the studio have separate root layouts.
     globalNotFound: true,

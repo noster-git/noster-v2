@@ -13,7 +13,7 @@ import { describeProject } from "@/lib/content";
 import { getProjects, nextInOrder } from "@/lib/projects";
 import { getSettings } from "@/lib/settings";
 import { editor } from "@/lib/sanity/edit";
-import { pageMetadata } from "@/lib/site";
+import { pageMetadata, shareCardPath } from "@/lib/site";
 
 // All projects are prerendered (generateStaticParams), so the page may block on params.
 export const instant = false;
@@ -56,15 +56,19 @@ export async function generateMetadata({ params }) {
 	const { slug } = await params;
 	const options = await fetchOptions();
 	const [page, settings] = await Promise.all([getPage(slug, options), getSettings(options)]);
-	const { name, description } = describeProject(page);
+	const { name, description, location } = describeProject(page);
+	const slug_ = stegaClean(page.slug);
 	return pageMetadata({
-		path: `/works/${stegaClean(page.slug)}`,
+		path: `/works/${slug_}`,
 		seo: page.seo,
 		settings,
 		title: `${name} Office Interiors | Noster`,
 		description,
 		images: [page.heroImage],
-		alt: `${name} office interior`,
+		alt: `${name} office interior${location ? `, ${location}` : ""}`,
+		// The share image: a card made from the main photo with the name and place on it, unless a sharing
+		// image is set on the project in the studio (pageMetadata). Rule: README, "Launch checklist".
+		card: shareCardPath({ slug: slug_, name, location, image: page.heroImage }),
 		type: "article",
 	});
 }
