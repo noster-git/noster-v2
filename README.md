@@ -40,6 +40,8 @@ Pages are cached until content changes. Two things expire the cache on a publish
 - **Dataset**: the site's. **Trigger on**: Create, Update, Delete. **Filter**: `!(_id in path("drafts.**")) && !(_id in path("versions.**"))`. **Projection**: `{_id, _type}`. **HTTP method**: POST. **Drafts**: off.
 - **Secret**: the deploy's `SANITY_REVALIDATE_SECRET`. Calls without a valid signature are refused.
 
+After each publish the webhook also opens every page in the background and requests each photo file on it (`lib/warm-photos.js`), so the image optimizer has new photos ready before the first visitor arrives. Its count shows in the deploy's function logs ("Warmed … photo files on … pages").
+
 The sitemap and `/llms.txt` also refresh every hour.
 
 Each address the studio or site runs on (for example `http://localhost:3000`, `https://www.noster.in`, a new domain) must be added to the Sanity project's CORS origins, with credentials allowed.
