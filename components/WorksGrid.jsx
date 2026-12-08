@@ -43,8 +43,16 @@ function places(count) {
 
 // Compact: two columns, every third card full width; large phones (600–767px) keep every card at one column.
 const COMPACT = (i) => (i % 3 === 0 ? "col-span-2 [@media(min-width:600px)_and_(max-width:767px)]:col-span-1" : "");
-// The photo widths those layouts give, so each card fetches a file its own size.
-const SIZES = (i, span) => `(min-width: 768px) ${span * 10}vw, ` + (i % 3 === 0 ? "(min-width: 600px) 50vw, 100vw" : "50vw");
+// Each card's shape, as width / height: on desk per column span (SHAPE), on compact 4:3.
+const BOX = { 3: 1, 4: 4 / 3, 5: 5 / 3, 10: 21 / 9 };
+// The photo widths those layouts give, so each card fetches a file its own size. A card narrower than its
+// photo (a 3:2 photo in a square card) crops the sides away, so the file is the card's height times the
+// photo's shape wide, not the card's width: counted here, or a square card got a file 0.77× the pixels it shows.
+const SIZES = (i, span, image) => {
+	const photo = image?.width && image?.height ? image.width / image.height : 3 / 2;
+	const vw = (w, box) => `${Math.ceil(w * Math.max(1, photo / box))}vw`;
+	return `(min-width: 768px) ${vw(span * 10, BOX[span])}, ` + (i % 3 === 0 ? `(min-width: 600px) ${vw(50, 4 / 3)}, ${vw(100, 4 / 3)}` : vw(50, 4 / 3));
+};
 const pad = (n) => String(n).padStart(2, "0");
 
 const noop = () => () => {};
@@ -223,7 +231,7 @@ export default function WorksGrid({ works, lead = false, entrance = true }) {
 								<Img
 									image={work.image}
 									fill
-									sizes={SIZES(i, span)}
+									sizes={SIZES(i, span, work.image)}
 									{...(lead && i === 0 && { loading: "eager", fetchPriority: "high" })}
 									fallbackAlt=""
 									className="object-cover"
