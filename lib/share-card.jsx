@@ -9,11 +9,14 @@ import { SHARE_CARD_SIZE } from "./site.js";
 // (outputFileTracingIncludes) to ship with the card routes.
 const PUBLIC = join(process.cwd(), "public");
 
-/** The Noster logo in white, as an image the card renderer can draw. Read once. */
+// The site's lime (--color-lime, app/(site)/globals.css).
+const LIME = "#d3fd5e";
+
+/** The Noster logo in lime, as an image the card renderer can draw. Read once. */
 let logo;
-async function whiteLogo() {
+async function limeLogo() {
 	logo ??= readFile(join(PUBLIC, "noster-logo.svg"), "utf8").then(
-		(svg) => `data:image/svg+xml;base64,${Buffer.from(svg.replaceAll('fill="black"', 'fill="white"')).toString("base64")}`,
+		(svg) => `data:image/svg+xml;base64,${Buffer.from(svg.replaceAll('fill="black"', `fill="${LIME}"`)).toString("base64")}`,
 	);
 	return logo;
 }
@@ -37,8 +40,9 @@ export async function publicPhoto(path) {
 }
 
 /**
- * A share card, styled like the project hero: the photo, darkened, with the title at display size and a line
- * under it, bottom-left, and the Noster logo top-left (`mark`). Sent as an 82% JPEG (about 150KB rather than
+ * A share card, styled like the project hero: the photo, darkened (the hero's shade and a further 15% over
+ * the whole card), with the title at display size and a line under it, bottom-left, and the Noster logo in
+ * lime top-left (`mark`). Sent as an 82% JPEG (about 150KB rather than
  * a 2MB PNG), under WhatsApp's ~300KB limit for link previews. Type is Geist, the site font, which next/og
  * draws by default.
  *
@@ -53,15 +57,17 @@ export async function shareCard({ photo, title, line, mark = true }) {
 	const { width, height } = SHARE_CARD_SIZE;
 	// Display size, as on the hero; smaller for a long title so it stays on one or two lines.
 	const size = title.length > 16 ? 96 : 128;
-	const logoSrc = mark ? await whiteLogo() : null;
+	const logoSrc = mark ? await limeLogo() : null;
 
 	const png = new ImageResponse(
 		(
 			<div style={{ width, height, display: "flex", position: "relative", background: "#111", color: "#fff" }}>
 				{/* eslint-disable-next-line @next/next/no-img-element -- drawn by next/og, not a page: next/image doesn't apply */}
 				{photo && <img src={photo} width={width} height={height} alt="" style={{ position: "absolute", inset: 0, objectFit: "cover" }} />}
-				{/* The hero's shade, plus darker corners under the type and the logo so they read over a light photo. */}
+				{/* The hero's shade and a further 15% over the whole card, plus darker corners under the type and the
+				    logo so they read over a light photo. */}
 				<div style={{ position: "absolute", inset: 0, background: "rgba(0,0,0,0.25)" }} />
+				<div style={{ position: "absolute", inset: 0, background: "rgba(0,0,0,0.15)" }} />
 				<div style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(to top right, rgba(0,0,0,0.6), rgba(0,0,0,0) 65%)" }} />
 				{logoSrc && <div style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(to bottom right, rgba(0,0,0,0.35), rgba(0,0,0,0) 35%)" }} />}
 				{/* eslint-disable-next-line @next/next/no-img-element -- drawn by next/og, not a page */}
