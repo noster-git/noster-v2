@@ -6,7 +6,7 @@ import Img from "@/components/Img";
 const SLOTS = 4; // logos on show at once, at every width
 const EVERY = 3000; // ms between waves
 const STAGGER = 0.15; // s between neighbouring slots within a wave
-const SWAP_MS = 500; // one slot's swap (.logo-in / .logo-out, globals.css)
+const SWAP_MS = 600; // one slot's swap: old out, then new in 0.2s later for 0.4s (.logo-in / .logo-out, globals.css)
 
 // Logos are kept small and even whatever their upload: each is sized towards the same area within a narrow
 // height band and a width cap (globals.css .logo-slot .logo). "Large" (CMS) is a manual nudge on top, for a
@@ -18,10 +18,11 @@ const LARGE = 1.25;
 /**
  * Logo carousel: a row of four slots (up to 240px each, narrower on phones),
  * each with its own column of logos (logo i goes to slot i % slots). Every EVERY ms a wave runs left to
- * right: in each slot the logo lifts 20px and fades out while the next rises 20px from below and fades in,
- * both at once, clipped to the slot. Logos sit greyscale and take their colour back on hover. Holds while the
- * row is hovered, off-screen, or paused with its toggle; no swapping under reduced motion. Screen readers read
- * a plain list of the logos' alt texts instead. Keyframes in globals.css (.logo-slot).
+ * right: in each slot the logo lifts 20px and fades out, then the next rises 20px from below and fades in,
+ * one after the other so they never overlap, clipped to the slot. Logos sit greyscale and take their colour
+ * back on hover. Holds while the row is hovered, off-screen, or paused with its toggle; no swapping under
+ * reduced motion. Screen readers read a plain list of the logos' alt texts instead. Keyframes in globals.css
+ * (.logo-slot).
  */
 export default function LogoShuffle({ logos }) {
 	const root = useRef(null);

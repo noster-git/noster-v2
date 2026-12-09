@@ -438,10 +438,11 @@ main {
   opacity: var(--fade);
   transition: filter 0.4s ease, opacity 0.4s ease;
 }
-/* Wave: each slot waits its --delay (stagger), then the old logo lifts 20px and fades out while the new
-   one rises 20px and fades in, both at once, 0.5s ease-in-out. */
-.logo-slot .logo-out { animation: logo-out 0.5s ease-in-out var(--delay, 0s) both; }
-.logo-slot .logo-in { animation: logo-in 0.5s ease-in-out var(--delay, 0s) backwards; }
+/* Wave: each slot waits its --delay (stagger), then hands over in turn rather than crossfading, so the two
+   logos are never seen on top of each other: the old one lifts 20px and fades out in 0.25s (ease-in, it
+   leaves), and once it is all but gone (0.2s) the new one rises 20px and fades in, 0.4s ease-out-quint. */
+.logo-slot .logo-out { animation: logo-out 0.25s ease-in var(--delay, 0s) both; }
+.logo-slot .logo-in { animation: logo-in 0.4s var(--ease-out-quint) calc(var(--delay, 0s) + 0.2s) backwards; }
 @keyframes logo-out {
   to { opacity: 0; transform: translateY(-20px); }
 }

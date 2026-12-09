@@ -9,6 +9,10 @@ import { SHARE_CARD_SIZE } from "./site.js";
 // (outputFileTracingIncludes) to ship with the card routes.
 const PUBLIC = join(process.cwd(), "public");
 
+// A layer covering the whole card. Spelled out: the card renderer ignores `inset`, which left every shade
+// layer at zero size, so none of them was drawn.
+const FILL = { position: "absolute", top: 0, left: 0, width: SHARE_CARD_SIZE.width, height: SHARE_CARD_SIZE.height };
+
 // The site's lime (--color-lime, app/(site)/globals.css).
 const LIME = "#d3fd5e";
 
@@ -40,10 +44,9 @@ export async function publicPhoto(path) {
 }
 
 /**
- * A share card, styled like the project hero: the photo, darkened (the hero's shade and a further 15% over
- * the whole card), with the title at display size and a line under it, bottom-left, and the Noster logo in
- * lime top-left (`mark`). Sent as an 82% JPEG (about 150KB rather than
- * a 2MB PNG), under WhatsApp's ~300KB limit for link previews. Type is Geist, the site font, which next/og
+ * A share card, styled like the project hero: the photo, lightly shaded and darker under the type, with the
+ * title at display size and a line under it, bottom-left, and the Noster logo in lime top-left (`mark`). Sent
+ * as an 82% JPEG (about 150KB rather than a 2MB PNG), under WhatsApp's ~300KB limit for link previews. Type is Geist, the site font, which next/og
  * draws by default.
  *
  * The caller's address carries a fingerprint of what is drawn (lib/site.js, cardPath), so the card is cached
@@ -63,13 +66,14 @@ export async function shareCard({ photo, title, line, mark = true }) {
 		(
 			<div style={{ width, height, display: "flex", position: "relative", background: "#111", color: "#fff" }}>
 				{/* eslint-disable-next-line @next/next/no-img-element -- drawn by next/og, not a page: next/image doesn't apply */}
-				{photo && <img src={photo} width={width} height={height} alt="" style={{ position: "absolute", inset: 0, objectFit: "cover" }} />}
-				{/* The hero's shade and a further 15% over the whole card, plus darker corners under the type and the
-				    logo so they read over a light photo. */}
-				<div style={{ position: "absolute", inset: 0, background: "rgba(0,0,0,0.25)" }} />
-				<div style={{ position: "absolute", inset: 0, background: "rgba(0,0,0,0.15)" }} />
-				<div style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(to top right, rgba(0,0,0,0.6), rgba(0,0,0,0) 65%)" }} />
-				{logoSrc && <div style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(to bottom right, rgba(0,0,0,0.35), rgba(0,0,0,0) 35%)" }} />}
+				{photo && <img src={photo} width={width} height={height} alt="" style={{ ...FILL, objectFit: "cover" }} />}
+				{/* A light 15% shade over the whole card. The real darkening is where the type sits, as on the hero:
+				    a band along the bottom, deepest under the name and its line and gone by mid-card, and darker
+				    corners bottom-left and, with the logo, top-left. The rest of the photo stays bright. */}
+				<div style={{ ...FILL, background: "rgba(0,0,0,0.15)" }} />
+				<div style={{ ...FILL, backgroundImage: "linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0.45) 25%, rgba(0,0,0,0) 60%)" }} />
+				<div style={{ ...FILL, backgroundImage: "linear-gradient(to top right, rgba(0,0,0,0.45), rgba(0,0,0,0) 55%)" }} />
+				{logoSrc && <div style={{ ...FILL, backgroundImage: "linear-gradient(to bottom right, rgba(0,0,0,0.45), rgba(0,0,0,0) 35%)" }} />}
 				{/* eslint-disable-next-line @next/next/no-img-element -- drawn by next/og, not a page */}
 				{logoSrc && <img src={logoSrc} width={170} height={30} alt="" style={{ position: "absolute", left: 48, top: 46 }} />}
 				<div style={{ position: "absolute", left: 48, right: 48, bottom: 44, display: "flex", flexDirection: "column" }}>
