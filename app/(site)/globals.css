@@ -427,9 +427,9 @@ main {
    logo) = 1 / square root of its width / height, so a long wordmark is a little shorter and
    wider than a compact mark. Heights stay in a narrow band (--logo-min to --logo-max) and widths under
    --logo-w, so no logo stands out by being much taller or wider than the rest. */
-.logo-slot { --logo-s: 40px; --logo-min: 17.5px; --logo-max: 27.5px; --logo-w: 120px; }
+.logo-slot { --logo-s: 38px; --logo-min: 16.625px; --logo-max: 26.125px; --logo-w: 114px; }
 @media (min-width: 768px) {
-  .logo-slot { --logo-s: 55px; --logo-min: 22.5px; --logo-max: 37.5px; --logo-w: 162.5px; }
+  .logo-slot { --logo-s: 52.25px; --logo-min: 21.375px; --logo-max: 35.625px; --logo-w: 154.375px; }
 }
 .logo-slot .logo {
   height: clamp(var(--logo-min), var(--logo-s) * var(--logo-k, 0.5), var(--logo-max));

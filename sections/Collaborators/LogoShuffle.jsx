@@ -11,8 +11,8 @@ const SWAP_MS = 500; // one slot's swap (.logo-in / .logo-out, globals.css)
 // Logos are kept small and even whatever their upload: each is sized towards the same area within a narrow
 // height band and a width cap (globals.css .logo-slot .logo). "Large" (CMS) is a manual nudge on top, for a
 // mark that still looks small. SIZES fetches files about the width shown (uploads are often 1000px+ wide
-// for a 163px-wide logo).
-const SIZES = "163px";
+// for a 155px-wide logo).
+const SIZES = "155px";
 const LARGE = 1.25;
 
 /**
