@@ -136,7 +136,7 @@ export default function Page() {
 				<div className="grid-site mt-2">
 					<p className="col-span-5 text-lead desk:col-span-7 desk:col-start-4">
 						The design system behind noster.in: grid, type, spacing, colour, components and motion, shown with the real
-						tokens. For the team only; search engines are told not to index this page.
+						tokens. For the team only; search engines are told not to index this page. 🎨
 					</p>
 					<nav aria-label="Style guide sections" className="col-span-5 mt-2 flex flex-wrap gap-g desk:col-span-7 desk:col-start-4">
 						{SECTIONS.map((s, i) => (
